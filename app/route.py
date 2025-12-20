@@ -10,6 +10,9 @@ def home():
         "usage": "POST text to /analyze"
     })
 
+if not text or text.strip() == "":
+    return {"error": "Input text cannot be empty"}, 400
+
 
 @main.route("/analyze", methods=["POST"])
 def analyze():
